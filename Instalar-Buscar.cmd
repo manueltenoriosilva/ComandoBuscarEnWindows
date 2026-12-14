@@ -35,9 +35,8 @@ Require-Tool 'pwsh.exe' 'Microsoft.PowerShell'
 Require-Tool 'rg.exe' 'BurntSushi.ripgrep.MSVC'
 Require-Tool 'fzf.exe' 'junegunn.fzf'
 Require-Tool 'bat.exe' 'sharkdp.bat'
-Require-Tool 'code.cmd' 'Microsoft.VisualStudioCode'
 Write-Host '[2/4] Comprobando versiones'
-foreach ($exe in 'pwsh.exe','rg.exe','fzf.exe','bat.exe','code.cmd') {
+foreach ($exe in 'pwsh.exe','rg.exe','fzf.exe','bat.exe') {
     & $exe --version
     if ($LASTEXITCODE -ne 0) { throw "Error al comprobar $exe" }
 }
@@ -168,7 +167,11 @@ function buscar {
         $Linea = $Datos[1]
         Write-Host "Archivo: $Archivo" -ForegroundColor Cyan
         Write-Host "Linea:   $Linea" -ForegroundColor Yellow
-        code --goto "${Archivo}:${Linea}"
+        if (Get-Command code -ErrorAction SilentlyContinue) {
+            code --goto "${Archivo}:${Linea}"
+        } else {
+            notepad.exe $Archivo
+        }
     }
 }
 '@

@@ -104,6 +104,10 @@ function buscar {
         $Linea = $Datos[1]
         Write-Host "Archivo: $Archivo" -ForegroundColor Cyan
         Write-Host "Linea:   $Linea" -ForegroundColor Yellow
-        code --goto "${Archivo}:${Linea}"
+        if (Get-Command code -ErrorAction SilentlyContinue) {
+            code --goto "${Archivo}:${Linea}"
+        } else {
+            notepad.exe $Archivo
+        }
     }
 }

@@ -1,179 +1,34 @@
-# Buscar — Búsqueda interactiva de archivos
+# Buscar 1.0 para Windows 11
 
-## 1. Descripción
+Busca texto en varios directorios y recorre las coincidencias con una vista previa horizontal.
 
-Buscar es una función para PowerShell 7 que permite localizar contenido dentro de archivos y explorar los resultados de manera interactiva desde la terminal.
+## Instalación
 
-### Características
+1. Extrae el ZIP y abre la carpeta en el Explorador de archivos.
+2. Escribe `cmd` en la barra de direcciones y presiona Enter.
+3. Ejecuta `Instalar-Buscar.cmd` con tu cuenta habitual.
+4. Cuando termine, cierra la terminal y vuelve a abrir PowerShell 7.
 
-- Búsqueda recursiva en múltiples directorios.
-- Filtrado por múltiples extensiones.
-- Búsqueda de palabras y frases.
-- Vista previa horizontal con numeración y resaltado de líneas.
-- Apertura del archivo en Visual Studio Code en la línea seleccionada.
-- Instalación y configuración automatizadas.
+El instalador autónomo incluye la misma función que el archivo de código fuente `buscar.ps1`. Instala únicamente las herramientas que falten entre PowerShell 7, ripgrep, fzf y bat. Necesitas WinGet e Internet para descargarlas. Acepta los acuerdos de WinGet automáticamente. Windows puede pedir permisos.
 
----
+La función se guarda en `C:\Scripts\Funciones\buscar.ps1` y se carga desde el perfil de consola de PowerShell 7. El instalador guarda copias .bak antes de modificar archivos. Si la política predeterminada es Restricted y todos los ámbitos están sin definir, configura RemoteSigned para tu usuario. El registro se guarda en la ruta temporal indicada al inicio.
 
-## 2. Requisitos
-
-- Windows 11.
-- Conexión a Internet.
-- WinGet disponible en el sistema.
-
-El instalador incorpora automáticamente las siguientes herramientas:
-
-| Herramienta | Funcionalidad |
-|---|---|
-| PowerShell 7 | Ejecutar la función Buscar. |
-| Ripgrep | Buscar contenido en archivos. |
-| FZF | Navegar entre los resultados. |
-| Bat | Visualizar el contenido de los archivos. |
-| Visual Studio Code | Abrir y editar el archivo seleccionado. |
-
----
-
-## 3. Instalación
-
-1. Descomprime el archivo ZIP.
-2. Ingresa en la carpeta extraída.
-3. Escribe `cmd` en la barra de direcciones del Explorador de archivos.
-4. Presiona `Enter`.
-5. Ejecuta el siguiente comando:
-
-```cmd
-Instalar-Buscar.cmd
-```
-
-Espera a que finalice la instalación. Cierra la terminal y vuelve a abrir PowerShell 7.
-
-La función `buscar` estará disponible automáticamente.
-
-> El instalador es autónomo y únicamente instala las herramientas que no se encuentran disponibles en el sistema.
-
----
-
-## 4. Sintaxis
+## Uso
 
 ```powershell
-buscar "extensiones" "contenido" directorio1 directorio2
-```
-
-| Parámetro | Descripción |
-|---|---|
-| Extensiones | Una o varias extensiones separadas por comas. |
-| Contenido | Palabras o frases separadas por el operador `\|`. |
-| Directorios | Una o varias rutas separadas por espacios. |
-
-- La búsqueda no distingue entre mayúsculas y minúsculas.
-- Las rutas que contienen espacios deben escribirse entre comillas.
-- Si se omiten los directorios, se utiliza el directorio actual.
-- Se admiten expresiones regulares.
-
----
-
-## 5. Ejemplos de uso
-
-### Buscar una palabra
-
-```powershell
-buscar "txt" "equipo" C:\
-```
-
-### Buscar en múltiples extensiones y directorios
-
-```powershell
-buscar "log,txt,json" "equipo" C:\ E:\
-```
-
-### Buscar múltiples palabras
-
-```powershell
-buscar "log,txt" "equipo|genexus|error" C:\ E:\
-```
-
-### Buscar errores en archivos de registro
-
-```powershell
-buscar "log,txt" "error|warning|exception" C:\Logs
-```
-
-### Buscar contenido en proyectos de software
-
-```powershell
-buscar "cs,xml,json" "HttpClient|WebPanel|Transaction" D:\Proyectos
-```
-
-### Buscar en directorios con espacios
-
-```powershell
-buscar "txt,log" "error" "C:\Mis Documentos" "D:\Mis Proyectos"
-```
-
-### Buscar en el directorio actual
-
-```powershell
+buscar "log,txt" "equipo|genexus" C:\ E:\
+buscar "xml,cs" "WebPanel|Transaction" "D:\Mis proyectos"
 buscar "txt,md" "arquitectura"
 ```
 
-### Mostrar la ayuda
-
-```powershell
-buscar
-```
-
----
-
-## 6. Atajos de teclado
+Separa las extensiones con comas y las alternativas de búsqueda con `|`. Si omites las rutas, se busca en el directorio actual. La búsqueda admite expresiones regulares e ignora las diferencias entre mayúsculas y minúsculas. Por defecto, ripgrep omite archivos ocultos e ignorados y la función oculta errores de lectura.
 
 | Tecla | Acción |
 |---|---|
-| `↑` | Resultado anterior. |
-| `↓` | Resultado siguiente. |
-| `Enter` | Abrir el archivo en Visual Studio Code. |
-| `Ctrl + P` | Mostrar u ocultar la vista previa. |
-| `Ctrl + U` | Desplazar la vista previa hacia arriba. |
-| `Ctrl + D` | Desplazar la vista previa hacia abajo. |
-| `Esc` | Salir de la búsqueda. |
-| Escribir texto | Refinar los resultados. |
+| ↑ y ↓ | Cambiar de resultado |
+| Ctrl + P | Mostrar u ocultar la vista inferior |
+| Ctrl + U y Ctrl + D | Desplazar la vista previa |
+| Enter | Abrir el archivo seleccionado |
+| Esc | Salir |
 
----
-
-## 7. Interfaz interactiva
-
-La interfaz se divide horizontalmente en dos paneles.
-
-| Panel | Distribución | Contenido |
-|---|---:|---|
-| Superior | 45 % | Resultados de la búsqueda. |
-| Inferior | 55 % | Vista previa del archivo seleccionado. |
-
-Al desplazarte entre los resultados, la vista previa se actualiza automáticamente y resalta la línea donde se encontró la coincidencia.
-
----
-
-## 8. Configuración
-
-La función se instala en la siguiente ubicación:
-
-```text
-C:\Scripts\Funciones\buscar.ps1
-```
-
-Para modificar su configuración:
-
-```powershell
-code C:\Scripts\Funciones\buscar.ps1
-```
-
-Para aplicar los cambios sin reiniciar la terminal:
-
-```powershell
-. $PROFILE
-```
-
----
-
-**Versión:** 1.2  
-**Sistema operativo:** Windows 11  
-**Entorno:** PowerShell 7
+Enter abre el Bloc de notas si el comando opcional `code` no está disponible. Si ya está disponible, abre el archivo en la línea encontrada. El instalador no instala ni desinstala editores.
