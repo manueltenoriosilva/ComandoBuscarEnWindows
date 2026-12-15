@@ -8,11 +8,17 @@ Estas ilustraciones muestran la misma búsqueda en dos momentos, con archivos de
 
 ### Explora las coincidencias
 
-Usa ↑ y ↓ para recorrer los resultados. El panel inferior muestra el archivo seleccionado y resalta la línea encontrada.
+Usa ↑ y ↓ para recorrer los resultados. El panel inferior muestra el archivo seleccionado y resalta la línea encontrada .
+
+Formato soportado: pdf, docx, log, txt y md, 
 
 ![](docs/img/Ejemplo2.png)
 
 ![](docs/img/Ejemplo1.png)
+
+![](docs/img/Ejemplo4PDF.png)
+
+![](docs/img/Ejemplo5Docx.png)
 
 ### Filtra los resultados sin repetir la búsqueda
 
@@ -26,8 +32,10 @@ Escribe `array` para quedarte con una de las cuatro coincidencias. Presiona **En
 
 1. Extrae el ZIP y abre la carpeta en el Explorador de archivos.
 2. Escribe `cmd` en la barra de direcciones, ejecutalo como "Administrador" y presiona Enter.
-3. Ejecuta `Instalar-Buscar.cmd` con tu cuenta habitual.
-4. Cuando termine, cierra la terminal y vuelve a abrir PowerShell 7.
+3. Ejecuta `Instalar-Buscar.cmd` como Administrador.
+4. Ejecuta Instalar-PDF.cmd  como usuario local.
+5. Ejecuta  DOCX-Consola.cmd  como usuario local.
+6. Cuando termine, cierra la terminal y vuelve a abrir PowerShell 7.
 
 ![](docs/img/Verificacion.png)
 
@@ -41,6 +49,7 @@ La función se guarda en `C:\Scripts\Funciones\buscar.ps1` y se carga desde el p
 buscar "log,txt" "equipo|genexus" C:\ E:\
 buscar "xml,cs" "WebPanel|Transaction" "D:\Mis proyectos"
 buscar "txt,md" "arquitectura"
+buscar "pdf,docx" "proyecto" C:\ D:\
 ```
 
 Separa las extensiones con comas y las alternativas de búsqueda con `|`. Si omites las rutas, se busca en el directorio actual. La búsqueda admite expresiones regulares e ignora las diferencias entre mayúsculas y minúsculas. Por defecto, ripgrep omite archivos ocultos e ignorados y la función oculta errores de lectura.
